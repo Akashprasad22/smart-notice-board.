@@ -22,7 +22,8 @@ export default async function ScreenPage() {
       <ScreenModePicker schoolId={schoolId} initialMode={mode} initialSeconds={seconds} initialWaitVideo={waitVideo} waitReady={waitReady} disabled={!ready} />
       <p className="text-sm text-slate-500">
         📺 Your TV link:{" "}
-        <a href={`/display?school=${schoolId}`} target="_blank" className="font-mono text-indigo-600 hover:underline">/display?school={schoolId}</a>
+        <a href="/display" target="_blank" className="font-mono text-indigo-600 hover:underline">/display</a>
+        {" (same link for every school — the TV shows the school of the admin logged in on it)"}
         {" · "}
         <Link href="/teacher/screens" className="text-indigo-600 hover:underline">Advanced: register TVs &amp; split layouts</Link>
       </p>

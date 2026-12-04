@@ -25,8 +25,8 @@ export default async function TeacherPanelLayout({ children }: { children: React
 
   const { role, name, schoolId } = await getTeacherContext();
   const isAdmin = role === "admin";
-  // Har admin ka apna TV: /display?school=<uuid>
-  const tvHref = schoolId ? `/display?school=${schoolId}` : "/display";
+  // Ek hi TV link sab schools ke liye — TV pe jo admin login hai, usi ka school dikhega
+  const tvHref = "/display";
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">

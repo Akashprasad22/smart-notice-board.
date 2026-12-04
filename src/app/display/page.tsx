@@ -112,12 +112,30 @@ export default function DisplayPage() {
 // 🏫 Pehle pata karo ye TV kis school ka hai, phir usi school ka data dikhao
 function SchoolScope() {
   const params = useSearchParams();
-  const { schoolId, ready } = useResolveSchoolId(params);
+  const { schoolId, ready, needsLogin } = useResolveSchoolId(params);
   if (!ready) return <main className="h-screen w-screen bg-black" />;
+  if (needsLogin) return <TvLoginNeeded />;
   return (
     <TvSchoolProvider value={schoolId}>
       <DisplayRouter />
     </TvSchoolProvider>
+  );
+}
+
+// TV pe abhi koi school nahi — is TV/browser pe ek baar admin login karna hai
+function TvLoginNeeded() {
+  return (
+    <main className="flex h-screen w-screen flex-col items-center justify-center gap-[3vh] bg-[#0b1f3a] p-[4vw] text-center text-white">
+      <div className="text-[8vh]">📺</div>
+      <h1 className="text-[min(4vw,7vh)] font-black">Which school is this TV for?</h1>
+      <p className="max-w-[60vw] text-[min(1.8vw,3.2vh)] text-white/80">
+        Log in once on this TV with your school&apos;s admin email. After that this screen will always show your school — even after you log out.
+      </p>
+      <a href="/teacher/login" className="rounded-[1vw] bg-[#f48317] px-[3vw] py-[1.6vh] text-[min(2vw,3.6vh)] font-bold text-white">
+        Log in on this TV
+      </a>
+      <p className="text-[min(1.3vw,2.4vh)] text-white/60">After logging in, open this page again: /display</p>
+    </main>
   );
 }
 
