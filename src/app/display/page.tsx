@@ -112,13 +112,39 @@ export default function DisplayPage() {
 // 🏫 Pehle pata karo ye TV kis school ka hai, phir usi school ka data dikhao
 function SchoolScope() {
   const params = useSearchParams();
-  const { schoolId, ready, needsLogin } = useResolveSchoolId(params);
+  const { schoolId, ready, needsLogin, pairing } = useResolveSchoolId(params);
   if (!ready) return <main className="h-screen w-screen bg-black" />;
-  if (needsLogin) return <TvLoginNeeded />;
+  if (needsLogin) return pairing ? <TvPairingCode code={pairing.code} /> : <TvLoginNeeded />;
   return (
     <TvSchoolProvider value={schoolId}>
       <DisplayRouter />
     </TvSchoolProvider>
+  );
+}
+
+// 📺 TV pe 6 number ka code — admin apne PC se Admin Panel → Screen → Connect TV mein daale
+function TvPairingCode({ code }: { code: string }) {
+  return (
+    <main className="flex h-screen w-screen flex-col items-center justify-center gap-[3.5vh] bg-[#0b1f3a] p-[4vw] text-center text-white">
+      <div className="text-[min(4vw,7vh)] font-black">📺 Connect this TV to your school</div>
+      <p className="max-w-[70vw] text-[min(1.9vw,3.4vh)] text-white/80">
+        On your computer, open the <b className="text-white">Admin Panel</b> → <b className="text-white">📺 Screen</b> → <b className="text-white">Connect a TV</b>, and enter this code:
+      </p>
+      <div className="flex gap-[1.2vw]" aria-label={`Pairing code ${code}`}>
+        {code.split("").map((digit, i) => (
+          <span
+            key={i}
+            className={`flex h-[min(10vw,17vh)] w-[min(7.5vw,13vh)] items-center justify-center rounded-[1vw] bg-white font-mono text-[min(7vw,12vh)] font-black text-[#0b1f3a] shadow-lg ${i === 3 ? "ml-[2vw]" : ""}`}
+          >
+            {digit}
+          </span>
+        ))}
+      </div>
+      <p className="text-[min(1.5vw,2.7vh)] text-white/70">This screen will switch to your school&apos;s notice board by itself, within a few seconds.</p>
+      <p className="text-[min(1.2vw,2.2vh)] text-white/45">
+        The code changes every 30 minutes · or <a href="/teacher/login" className="underline">log in on this TV</a>
+      </p>
+    </main>
   );
 }
 
