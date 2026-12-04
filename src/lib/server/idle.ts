@@ -47,16 +47,21 @@ export function isSchoolId(v: unknown): v is string {
 export async function getWeather(schoolId?: string | null): Promise<WeatherData | null> {
   const s = await publicSettings(schoolId);
   if (!s) return null;
-  let lat = Number(s.weather_lat);
-  let lon = Number(s.weather_lon);
-  let place = String(s.weather_place ?? "");
-  // Idle Screen mein sheher set nahi kiya → school ke Address (Settings) se sheher dhoondo
-  if (s.weather_lat === null || s.weather_lat === undefined || !Number.isFinite(lat) || !Number.isFinite(lon)) {
-    const hit = await placeFromAddress(String(s.address ?? ""));
-    if (!hit) return null;
+  // 1. School ka Address (Admin Panel → Settings) — address badlo, weather bhi badle
+  // 2. Address na ho / na mile → Idle Screen mein chuna hua sheher
+  let lat = NaN;
+  let lon = NaN;
+  let place = "";
+  const hit = await placeFromAddress(String(s.address ?? ""));
+  if (hit) {
     ({ lat, lon } = hit);
     place = hit.short;
+  } else if (s.weather_lat !== null && s.weather_lat !== undefined) {
+    lat = Number(s.weather_lat);
+    lon = Number(s.weather_lon);
+    place = String(s.weather_place ?? "");
   }
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
 
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +

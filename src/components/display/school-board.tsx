@@ -34,12 +34,15 @@ export function SchoolBoard({ school, notices, calendar, weather, now, loading }
   const schoolId = useTvSchoolId();
   const schoolQuery = schoolId ? `?school=${schoolId}` : "";
   const [liveWeather, setLiveWeather] = useState(weather);
+  // Address badla (Settings) → weather turant naye sheher ka (cache bhi alag)
+  const addressKey = (school.address ?? "").trim();
   useEffect(() => setLiveWeather(weather), [weather]);
   useEffect(() => {
     let cancelled = false;
     async function refreshWeather() {
       try {
-        const response = await fetch(`/api/tv/weather${schoolQuery}`, { cache: "no-store" });
+        const addressParam = `${schoolQuery ? "&" : "?"}addr=${encodeURIComponent(addressKey)}`;
+        const response = await fetch(`/api/tv/weather${schoolQuery}${addressParam}`, { cache: "no-store" });
         const data = await response.json();
         if (!cancelled && data?.weather) setLiveWeather(data.weather as WeatherData);
       } catch {
@@ -52,7 +55,7 @@ export function SchoolBoard({ school, notices, calendar, weather, now, loading }
       cancelled = true;
       clearInterval(timer);
     };
-  }, [schoolQuery]);
+  }, [schoolQuery, addressKey]);
   const [uploadedGallery, setUploadedGallery] = useState<GalleryPhoto[]>([]);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [upcomingIndex, setUpcomingIndex] = useState(0);
