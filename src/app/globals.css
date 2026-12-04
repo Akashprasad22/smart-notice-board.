@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* TV ke neeche chalne wali ticker line */
+@keyframes ticker {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-ticker {
+  display: inline-block;
+  width: max-content;
+  min-width: max-content;
+  animation: ticker 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes world-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-world-ticker {
+  display: inline-block;
+  width: max-content;
+  min-width: max-content;
+  animation: world-ticker 120s linear infinite;
+  will-change: transform;
+}
+
+@keyframes school-news-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.2vh);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gallery-orbit-in {
+  from {
+    opacity: 0.35;
+    clip-path: circle(0% at 50% 50%);
+    transform: rotate(-12deg) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(75% at 50% 50%);
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Naya notice aane pe halka fade + slide */
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-notice-in {
+  animation: notice-in 0.9s ease-out both;
+}
+
+/* Har notice ka timer bar */
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ---------- TV themed background animations ---------- */
+
+/* Icons neeche se upar udte hue */
+@keyframes float-up {
+  from {
+    transform: translateY(15vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-120vh) rotate(var(--spin, 40deg));
+  }
+}
+.animate-float-up {
+  animation: float-up linear infinite;
+  will-change: transform;
+}
+
+/* Confetti upar se girta hua */
+@keyframes confetti {
+  from {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+.animate-confetti {
+  animation: confetti linear infinite;
+  will-change: transform;
+}
+
+/* Sparkle tim-timate hue */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+/* Glow blobs dheere-dheere hilte hue */
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4vw, 3vh) scale(1.1);
+  }
+  66% {
+    transform: translate(-3vw, 5vh) scale(0.95);
+  }
+}
+.animate-blob {
+  animation: blob 18s ease-in-out infinite;
+}
+
+/* Bada watermark icon jhoolta hua */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-2vh);
+  }
+}
+.animate-sway {
+  animation: sway 9s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 60s linear infinite;
+}
+
+/* Bade icon ke peeche pulse ring */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Kam animation pasand karne wale devices ke liye */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-up,
+  .animate-confetti,
+  .animate-twinkle,
+  .animate-blob,
+  .animate-sway,
+  .animate-spin-slow,
+  .animate-pulse-ring {
+    animation: none;
+  }
 }
