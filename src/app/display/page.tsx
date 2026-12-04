@@ -24,6 +24,7 @@ import { isSleepTime, TICKER_SECONDS } from "@/lib/school";
 import { buildIdleSlides, IdleScreen, useIdleData } from "@/components/display/idle-screen";
 import { isLayout, LAYOUTS, normalizeZones, ZONES, type LayoutKey, type ZoneKey } from "@/lib/layouts";
 import { TvSchoolProvider, useResolveSchoolId, useTvSchoolId } from "@/components/display/tv-school";
+import { useAutoUpdate } from "@/components/display/use-auto-update";
 
 const SLIDE_SECONDS = 10; // Har notice kitni der dikhega
 const REFRESH_SECONDS = 60; // Expire/scheduled notices ke liye har minute dobara check
@@ -112,6 +113,7 @@ export default function DisplayPage() {
 // 🏫 Pehle pata karo ye TV kis school ka hai, phir usi school ka data dikhao
 function SchoolScope() {
   const params = useSearchParams();
+  useAutoUpdate(); // naya website version → TV khud reload
   const { schoolId, ready, needsLogin, pairing } = useResolveSchoolId(params);
   if (!ready) return <main className="h-screen w-screen bg-black" />;
   if (needsLogin) return pairing ? <TvPairingCode code={pairing.code} /> : <TvLoginNeeded />;
