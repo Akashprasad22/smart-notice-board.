@@ -128,7 +128,7 @@ function SchoolScope() {
 function TvPairingCode({ code }: { code: string }) {
   return (
     <main className="flex h-screen w-screen flex-col items-center justify-center gap-[3.5vh] bg-[#0b1f3a] p-[4vw] text-center text-white">
-      <div className="text-[min(4vw,7vh)] font-black">📺 Connect this TV to your school</div>
+      <div className="text-[min(4vw,7vh)] font-black"><span data-tv-logo>📺</span> Connect this TV to your school</div>
       <p className="max-w-[70vw] text-[min(1.9vw,3.4vh)] text-white/80">
         On your computer, open the <b className="text-white">Admin Panel</b> → <b className="text-white">📺 Screen</b> → <b className="text-white">Connect a TV</b>, and enter this code:
       </p>
@@ -154,7 +154,7 @@ function TvPairingCode({ code }: { code: string }) {
 function TvLoginNeeded() {
   return (
     <main className="flex h-screen w-screen flex-col items-center justify-center gap-[3vh] bg-[#0b1f3a] p-[4vw] text-center text-white">
-      <div className="text-[8vh]">📺</div>
+      <div data-tv-logo className="text-[8vh]">📺</div>
       <h1 className="text-[min(4vw,7vh)] font-black">Which school is this TV for?</h1>
       <p className="max-w-[60vw] text-[min(1.8vw,3.2vh)] text-white/80">
         Log in once on this TV with your school&apos;s admin email. After that this screen will always show your school — even after you log out.
