@@ -8,7 +8,7 @@ import { pickWordOfDay, todayYmd } from "@/lib/daily-content";
 import type { WeatherData } from "@/lib/weather";
 import type { CalendarItem } from "./use-tv-data";
 import { calendarLabel } from "./use-tv-data";
-import { weatherInfo } from "@/lib/weather";
+import { isDaytime, weatherInfo } from "@/lib/weather";
 import { SchoolLogo } from "./school-logo";
 import { useCallback, useEffect, useState } from "react";
 import { categoryThemes } from "@/lib/themes";
@@ -217,7 +217,7 @@ export function SchoolBoard({ school, notices, calendar, weather, now, loading }
   }, [schoolNewsCount]);
   const visibleSchoolNews = Array.from({ length: Math.min(3, schoolNews.length) }, (_, i) => schoolNews[(newsStart + i) % schoolNews.length]);
   const headerWeather = liveWeather ?? weather;
-  const weatherLabel = headerWeather ? weatherInfo(headerWeather.code, headerWeather.isDay) : null;
+  const weatherLabel = headerWeather ? weatherInfo(headerWeather.code, isDaytime(headerWeather, now ?? new Date())) : null;
   // Admin ki World News; koi na ho to school ka ticker message / welcome
   const tickerItems = worldTicker.map((item) => (item.source?.trim() ? `${item.source.trim()}: ${item.title}` : item.title));
   const tickerText = tickerItems.length

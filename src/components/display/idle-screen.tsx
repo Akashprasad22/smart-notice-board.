@@ -7,7 +7,7 @@ import QRCode from "qrcode";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { pickDaily, type DailyItem, type DailyRow } from "@/lib/daily-content";
-import { weatherBackground, weatherInfo, type WeatherData } from "@/lib/weather";
+import { isDaytime, weatherBackground, weatherInfo, type WeatherData } from "@/lib/weather";
 import type { SchoolSettings } from "@/lib/school";
 import { categoryThemes } from "@/lib/themes";
 import { ThemeBackground } from "./theme-background";
@@ -183,9 +183,10 @@ function FactSlide({ item }: { item: DailyItem }) {
 }
 
 function WeatherSlide({ data }: { data: WeatherData }) {
-  const now = weatherInfo(data.code, data.isDay);
+  const isDay = isDaytime(data);
+  const now = weatherInfo(data.code, isDay);
   return (
-    <div className="relative h-full px-[8vw] pt-[16vh]" style={{ background: weatherBackground(data.code, data.isDay) }}>
+    <div className="relative h-full px-[8vw] pt-[16vh]" style={{ background: weatherBackground(data.code, isDay) }}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(255,255,255,0.25),transparent_55%)]" />
       <div className="relative animate-notice-in [text-shadow:0_0.3vw_1.5vw_rgba(0,0,0,0.35)]">
         <div className="flex items-end gap-[1.5vw]">

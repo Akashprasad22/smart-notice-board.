@@ -4,6 +4,7 @@ import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/supabase
 import type { WeatherData } from "@/lib/weather";
 
 const CACHE_SECONDS = 1800; // 30 minute
+const WEATHER_CACHE_SECONDS = 600; // 10 minute (mausam jaldi badle)
 const UA = { "User-Agent": "SmartNoticeBoard/1.0 (school notice board)" };
 
 export const NEWS_SOURCES: Record<string, { name: string; url: string }> = {
@@ -67,7 +68,7 @@ export async function getWeather(schoolId?: string | null): Promise<WeatherData 
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=6";
-  const res = await fetch(url, { headers: UA, next: { revalidate: CACHE_SECONDS } });
+  const res = await fetch(url, { headers: UA, next: { revalidate: WEATHER_CACHE_SECONDS } });
   if (!res.ok) return null;
   const j = (await res.json()) as {
     current?: { temperature_2m: number; apparent_temperature: number; relative_humidity_2m: number; weather_code: number; is_day: number };

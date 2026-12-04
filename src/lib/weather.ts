@@ -17,16 +17,32 @@ export type WeatherData = {
 export function weatherInfo(code: number, isDay = true): { icon: string; label: string } {
   if (code === 0) return { icon: isDay ? "☀️" : "🌙", label: "Clear sky" };
   if (code === 1) return { icon: isDay ? "🌤️" : "🌙", label: "Mostly clear" };
-  if (code === 2) return { icon: "⛅", label: "Partly cloudy" };
+  if (code === 2) return { icon: isDay ? "⛅" : "☁️", label: "Partly cloudy" };
   if (code === 3) return { icon: "☁️", label: "Cloudy" };
   if (code === 45 || code === 48) return { icon: "🌫️", label: "Foggy / Misty" };
-  if (code >= 51 && code <= 57) return { icon: "🌦️", label: "Drizzle" };
+  if (code >= 51 && code <= 57) return { icon: isDay ? "🌦️" : "🌧️", label: "Drizzle" };
   if (code >= 61 && code <= 67) return { icon: "🌧️", label: "Rain" };
   if (code >= 71 && code <= 77) return { icon: "❄️", label: "Snow" };
   if (code >= 80 && code <= 82) return { icon: "🌧️", label: "Rain showers" };
   if (code === 85 || code === 86) return { icon: "🌨️", label: "Snow showers" };
   if (code >= 95) return { icon: "⛈️", label: "Thunderstorm" };
   return { icon: "🌡️", label: "Weather" };
+}
+
+/**
+ * Abhi din hai ya raat — TV ki ghadi + aaj ka sunrise/sunset ("06:10" / "16:58").
+ * Server ka isDay 10–30 min purana ho sakta hai; isse shaam hote hi 🌙 aa jata hai.
+ */
+export function isDaytime(weather: Pick<WeatherData, "isDay" | "sunrise" | "sunset">, now: Date = new Date()): boolean {
+  const toMin = (t: string | null) => {
+    const m = t?.match(/^(\d{1,2}):(\d{2})/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  };
+  const rise = toMin(weather.sunrise);
+  const set = toMin(weather.sunset);
+  if (rise === null || set === null) return weather.isDay;
+  const cur = now.getHours() * 60 + now.getMinutes();
+  return cur >= rise && cur < set;
 }
 
 /** Mausam ke hisaab se background (TV pe) */
